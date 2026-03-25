@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="board-header">
+        <h1>Project Board</h1>
+        <div class="controls">
+            <div class="filter-controls">
+                <label for="category-filter">Filter by category:</label>
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="design">Design</option>
+                    <option value="development">Development</option>
+                    <option value="testing">Testing</option>
+                    <option value="marketing">Marketing</option>
+                </select>
+                <button id="clear-filter" class="btn-secondary">Clear Filter</button>
+            </div>
+            <div class="action-controls">
+                <button id="dark-mode-toggle" class="btn-icon" title="Toggle dark mode">
+                    <span class="icon-moon">🌙</span>
+                    <span class="icon-sun hidden">☀️</span>
+                </button>
+                <button id="add-card-btn" class="btn-primary">+ Add Card</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="board">
+        <div class="column" data-status="todo">
+            <div class="column-header">
+                <h2>To Do</h2>
+                <span class="card-count">0</span>
+            </div>
+            <div class="cards-container" data-column="todo">
+                <!-- Cards will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="column" data-status="in-progress">
+            <div class="column-header">
+                <h2>In Progress</h2>
+                <span class="card-count">0</span>
+            </div>
+            <div class="cards-container" data-column="in-progress">
+                <!-- Cards will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="column" data-status="done">
+            <div class="column-header">
+                <h2>Done</h2>
+                <span class="card-count">0</span>
+            </div>
+            <div class="cards-container" data-column="done">
+                <!-- Cards will be added here dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Card Modal -->
+    <div id="add-card-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Card</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="add-card-form">
+                <div class="form-group">
+                    <label for="card-title">Title:</label>
+                    <input type="text" id="card-title" required placeholder="Enter card title">
+                </div>
+                <div class="form-group">
+                    <label for="card-description">Description:</label>
+                    <textarea id="card-description" rows="3" placeholder="Enter card description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-category">Category:</label>
+                    <select id="card-category">
+                        <option value="design">Design</option>
+                        <option value="development">Development</option>
+                        <option value="testing">Testing</option>
+                        <option value="marketing">Marketing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="card-priority">Priority:</label>
+                    <select id="card-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="card-due-date">Due Date:</label>
+                    <input type="date" id="card-due-date">
+                </div>
+                <div class="form-group">
+                    <label for="card-status">Status:</label>
+                    <select id="card-status">
+                        <option value="todo">To Do</option>
+                        <option value="in-progress" selected>In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Add Card</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

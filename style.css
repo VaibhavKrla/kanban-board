@@ -1,0 +1,585 @@
+/* ===============================
+   CSS Custom Properties (Variables)
+   Easy to customize for dark mode
+   =============================== */
+:root {
+    /* Colors */
+    --color-bg: #f4f5f7;
+    --color-surface: #ffffff;
+    --color-border: #dfe1e6;
+    --color-text-primary: #172b4d;
+    --color-text-secondary: #5e6c84;
+    --color-primary: #0052cc;
+    --color-primary-hover: #0065ff;
+    --color-success: #36b37e;
+    --color-warning: #ffab00;
+    --color-danger: #ff5630;
+
+    /* Category Colors */
+    --category-design: #6554c0;
+    --category-development: #006644;
+    --category-testing: #ff991f;
+    --category-marketing: #de350b;
+
+    /* Priority Colors */
+    --priority-low: #36b37e;
+    --priority-medium: #ffab00;
+    --priority-high: #ff5630;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Shadows */
+    --shadow-card: 0 1px 2px rgba(9, 30, 66, 0.25);
+    --shadow-card-hover: 0 4px 16px rgba(9, 30, 66, 0.25);
+    --shadow-modal: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    --font-size-sm: 12px;
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 20px;
+    --font-size-xxl: 24px;
+}
+
+/* Dark mode class (apply to body when needed) */
+body.dark-mode {
+    --color-bg: #1a1a1b;
+    --color-surface: #252526;
+    --color-border: #3f3f46;
+    --color-text-primary: #e7e7e7;
+    --color-text-secondary: #a1a1aa;
+    --color-primary: #4c9aff;
+    --color-primary-hover: #6cb3ff;
+    --color-success: #79df9d;
+    --color-warning: #ffc400;
+    --color-danger: #ff8b66;
+    --priority-low: #36b37e;
+    --priority-medium: #ffab00;
+    --priority-high: #ff5630;
+}
+
+/* ===============================
+   Reset & Base Styles
+   =============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: var(--spacing-lg);
+}
+
+/* ===============================
+   Header & Controls
+   =============================== */
+.board-header {
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.board-header h1 {
+    font-size: var(--font-size-xxl);
+    font-weight: 600;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.filter-controls label {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+}
+
+.action-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-xxl);
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: var(--color-bg);
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+.btn-primary,
+.btn-secondary {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-bg);
+}
+
+/* ===============================
+   Select Input
+   =============================== */
+select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+}
+
+select:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* ===============================
+   Kanban Board Grid Layout
+   =============================== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    align-items: start;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: var(--spacing-md);
+    }
+
+    .board-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .filter-controls {
+        flex: 1;
+    }
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===============================
+   Columns
+   =============================== */
+.column {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.column-header h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.card-count {
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
+    padding: 2px 8px;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+/* ===============================
+   Cards Container
+   =============================== */
+.cards-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-height: 50px;
+    padding: var(--spacing-xs);
+}
+
+.cards-container.drag-over {
+    background-color: var(--color-bg);
+    border: 2px dashed var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+/* ===============================
+   Card Styles
+   =============================== */
+.card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-card);
+    cursor: grab;
+    transition: box-shadow 0.2s, transform 0.1s;
+    border-left: 4px solid var(--color-border);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-sm);
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.card-badges {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+    margin: 0;
+    flex: 1;
+}
+
+.card-category {
+    font-size: var(--font-size-sm);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.card-priority {
+    font-size: var(--font-size-sm);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* Category badge colors */
+.card[data-category="design"] .card-category {
+    background-color: rgba(101, 84, 192, 0.15);
+    color: var(--category-design);
+}
+
+.card[data-category="development"] .card-category {
+    background-color: rgba(0, 102, 68, 0.15);
+    color: var(--category-development);
+}
+
+.card[data-category="testing"] .card-category {
+    background-color: rgba(255, 153, 31, 0.15);
+    color: var(--category-testing);
+}
+
+.card[data-category="marketing"] .card-category {
+    background-color: rgba(222, 53, 11, 0.15);
+    color: var(--category-marketing);
+}
+
+/* Priority badge colors */
+.card[data-priority="low"] .card-priority {
+    background-color: rgba(54, 179, 126, 0.15);
+    color: var(--priority-low);
+}
+
+.card[data-priority="medium"] .card-priority {
+    background-color: rgba(255, 171, 0, 0.15);
+    color: var(--priority-medium);
+}
+
+.card[data-priority="high"] .card-priority {
+    background-color: rgba(255, 86, 48, 0.15);
+    color: var(--priority-high);
+}
+
+.card-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-md);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.6;
+}
+
+.card-due-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-bg);
+    display: inline-block;
+}
+
+.card-due-date.overdue {
+    color: var(--color-danger);
+    background-color: rgba(255, 86, 48, 0.1);
+    font-weight: 500;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.card-id {
+    opacity: 0.6;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-lg);
+    line-height: 1;
+    opacity: 0.6;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.btn-delete:hover {
+    opacity: 1;
+    color: var(--color-danger);
+}
+
+/* ===============================
+   Modal
+   =============================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-modal);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+    font-size: var(--font-size-xl);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: var(--font-size-xxl);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--color-text-primary);
+}
+
+/* ===============================
+   Form Styles
+   =============================== */
+form {
+    padding: var(--spacing-lg);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-md);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+form .btn-primary {
+    width: 100%;
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+/* ===============================
+   Utility Classes
+   =============================== */
+.hidden {
+    display: none !important;
+}
+
+/* ===============================
+   Empty State
+   =============================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    color: var(--color-text-secondary);
+    text-align: center;
+    min-height: 150px;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    margin: var(--spacing-sm);
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: var(--font-size-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.empty-state-hint {
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+}
